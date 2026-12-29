@@ -3863,7 +3863,7 @@ Ce qui nous intéresse ici, c’est **l’efficacité des interrogations et modi
 Une **clé** peut être un type :
 
 * ✅ non mutable (str, int, tuple, etc.)
-* ❌ **pas** mutable (liste, dictionnaire…)
+* ❌ **mutable** (liste, dictionnaire…)
 
 Exemple d’erreur avec une liste :
 
