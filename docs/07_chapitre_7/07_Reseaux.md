@@ -484,7 +484,7 @@ La **couche RÉSEAU (IP)** décide **qui** doit gérer le paquet **ensuite** : *
 ### <H3 STYLE="COLOR:GREEN;">4.1. 🧩 Principe de RIP</H3>
 
 * Tous les **30 s**, chaque routeur **diffuse sa table de routage**.
-* Au départ, un routeur ne connaît que ses **réseaux directement connectés** à **distance 1** (*hop count*).
+* Au départ, un routeur ne connaît que ses **réseaux directement connectés**, à **distance 0 ou 1 selon l’énoncé** (voir l’encadré ⚠️ plus bas).
 * Mise à jour à réception des tables voisines :
 
   * **Nouvelle destination** découverte → **ajout** avec **distance reçue + 1**.
@@ -499,6 +499,21 @@ La **couche RÉSEAU (IP)** décide **qui** doit gérer le paquet **ensuite** : *
 * **Métrique = nombre de sauts**, **max = 15** → réseaux **petite taille**.
 * **Routing by rumor** : chaque routeur **n’a pas la topologie globale**, seulement ce que **racontent** les voisins.
 * La métrique **ignore la qualité** des liens (débit, latence…), **contrairement à OSPF**.
+
+!!! warning "⚠️ **Distance RIP : lis bien l’énoncé !**"
+
+    La distance d’un réseau **directement connecté** dépend de la convention de l’énoncé : **0** ou **1**.
+
+    | Réseau à atteindre | Si l’énoncé part de 0 | Si l’énoncé part de 1 |
+    | :- | :-: | :-: |
+    | Directement connecté | **0** | **1** |
+    | Derrière 1 autre routeur | 1 | 2 |
+    | Derrière 2 autres routeurs | 2 | 3 |
+
+    * **Avant de commencer**, cherche la convention dans l’énoncé. Si une table est déjà remplie, regarde la distance d’un réseau **sans passerelle**.
+    * Garde **la même convention** dans toutes tes tables.
+    * Si l’énoncé ne précise rien, **écris la convention choisie** au début de ta réponse.
+    * Dans les deux cas, on ajoute **+1** à la distance reçue d’un voisin, et le **chemin choisi est le même**.
 
 ---
 
@@ -542,7 +557,7 @@ La **couche RÉSEAU (IP)** décide **qui** doit gérer le paquet **ensuite** : *
         * **LAN PC1** : R1-Fa0 = **192.168.1.254/24**
         * **LAN PC2** : R5-Fa3 = **192.168.2.254/24**
 
-        > Convention RIP : distance (= métrique) 0 pour les réseaux directement connectés ; +1 par saut sinon.
+        > **Convention choisie ici** : distance (= métrique) **0** pour les réseaux directement connectés ; +1 par saut sinon. ⚠️ Si l’énoncé prend **1** (comme dans le corrigé Capytale), ajoute 1 à toutes les distances des tables ci-dessous.
         > Dans les tables ci-dessous, « Passerelle » = next-hop. Pour les réseaux connectés, on laisse vide.
 
         3) Table de routage initiale de **R1**
@@ -855,33 +870,24 @@ On souhaite aller de la ville A à la ville G en empruntant le plus court chemin
     ![image](Aspose.Words.a894dc14-e18c-4929-ab9b-fb06ded469b5.046.png){: .center}
 
     ??? success "❇️ Solution :"
-        Voici Dijkstra de E vers F (poids en bleu sur le graphe).
-        Hypothèses lues sur l’image :
-        E est relié à A(30), D(10), C(40) ; A–D(10), A–B(40), A–C(10) ; D–B(10), D–C(40) ; B–C(20), B–F(20) ; C–F(70).
+        On applique Dijkstra en partant de **E**. « 20D » signifie : distance 20, en venant de D.
 
-        Initialisation
+        | Étape | Sommet fixé | A | B | C | D | F |
+        | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
+        | 1 | E (0) | 30E | ∞ | 40E | **10E** | ∞ |
+        | 2 | D (10) | **20D** | ∞ | 40E | x | 80D |
+        | 3 | A (20) | x | 60A | **30A** | x | 80D |
+        | 4 | C (30) | x | **50C** | x | x | 80D |
+        | 5 | B (50) | x | x | x | x | **70B** |
+        | 6 | F (70) | x | x | x | x | x |
 
-        S (validés) = ∅
+        **En gras** : la plus petite distance, qui fixe le sommet suivant.
 
-        Distances tentatives depuis E :
-        E=0 ; A=30(E) ; D=10(E) ; C=40(E) ; B=∞ ; F=∞
+        On remonte les prédécesseurs : F ← B ← C ← A ← D ← E.
 
-        Itérations
-        Étape	Nœud validé	A	D	C	B	F
-        0	—	30(E)	10(E)	40(E)	∞	∞
-        1	D	20(D)	10	40	20(D)	∞
-        2	A	20	10	30(A)	20	∞
-        3	B	20	10	30	20	40(B)
-        4	C	20	10	30	20	40
-        5	F	20	10	30	20	40
+        👉 Plus court chemin : **E → D → A → C → B → F**
 
-        À chaque ligne, une amélioration est indiquée en gras avec son prédécesseur entre parenthèses.
-
-        Résultat
-
-        Plus court chemin E → F : E → D → B → F
-
-        Coût total : 10 + 10 + 20 = 40
+        **Coût total : 10 + 10 + 10 + 20 + 20 = 70**
 
 
 ---

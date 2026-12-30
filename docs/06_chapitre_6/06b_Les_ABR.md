@@ -87,17 +87,17 @@ La séquence `{8, 3, 10, 1, 6, 14, 4, 7, 13}` donne l’arbre suivant :
 
 !!! info "🧠 Capytale => le code vous sera donné par votre enseignant"
 
-???+ question "🌳 **Activité n° 1 : Séquence d’un ABR**"
+???+ question "🌳 **Activité n° 1 : Parcours infixe d’un ABR**"
 
-    Quelle est la **séquence associée** à l’arbre binaire de recherche ci-dessous ?
+    Quelles valeurs obtient-on avec le **parcours infixe** de l’arbre ci-dessous ?
 
     ![](Aspose.Words.6e55a686-622e-41c3-8254-4f896d64da0f.009.png){: .center }
 
     ??? success "❇️ Solution :"
 
-        L’arbre correspond à une séquence ordonnée de **gauche à droite**.  
-        Il faut donc lire les valeurs selon le **parcours infixe (gauche → racine → droite)**.  
-        👉 {2, 3, 4, 6, 7, 9, 13, 15, 17, 18, 20}
+        Le parcours infixe lit les valeurs dans l’ordre **gauche → racine → droite**.  
+        Comme l’arbre est un ABR, on les obtient dans l’ordre croissant :  
+        👉 2, 3, 4, 6, 7, 9, 13, 15, 17, 18, 20
 
 
 

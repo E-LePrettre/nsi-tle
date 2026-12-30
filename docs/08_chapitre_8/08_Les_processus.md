@@ -228,8 +228,8 @@ C’est l’**ordonnanceur** (*scheduler*) qui décide quel processus passe à q
            2) `T_attente(P) = T_séjour(P) - Durée(P)`
 
         |                | P1     | P2     | P3        | P4     | P5     |
-    |----------------|--------|--------|-----------|--------|--------|
-    | Temps d'attente | 3-3 = 0 | 8-6 = 2 | 12-4 = 8 | 6-2 = 4 | 3-1 = 2 |
+        |----------------|--------|--------|-----------|--------|--------|
+        | Temps d'attente | 3-3 = 0 | 8-6 = 2 | 12-4 = 8 | 6-2 = 4 | 3-1 = 2 |
 
 
 
@@ -342,7 +342,7 @@ On maintient une file des prêts (ready queue).
 
         **À t=2**, fin de tranche de P1 :
         
-        - P2 arrive juste à ce moment là File : [P1, P1, P3, P3, P3, P3, P2, P2]
+        - P2 arrive juste à ce moment là File : [P1, P3, P3, P3, P3, P2, P2]
         
         - P1 n’est pas fini → il retourne en fin de file
         
@@ -354,7 +354,7 @@ On maintient une file des prêts (ready queue).
         
         ➡️ **File à t=2 : [P3, P3, P3, P3, P2, P2, P1]**
         
-        **À t =3**, P4 arrive → il est ajouté en fin de file (P3 continue jusqu’à t=4) juste à ce moment là File : [P3, P3, P3, P3, P2, P2, P1, P4, P4, P4]
+        **À t =3**, P4 arrive → il est ajouté en fin de file (P3 continue jusqu’à t=4) juste à ce moment là File : [P3, P3, P3, P2, P2, P1, P4, P4, P4]
         
         P3 n’est pas fini → il retourne en fin de file
         
@@ -755,8 +755,8 @@ Le fils peut remplacer son programme par un autre grâce à **`exec()`**, qui ch
 
 !!! abstract "**Exercice n°2 : Processus**"
 
-      1. Qu'est-ce qui limite concrètement le nombre de processus pouvant être lancer en même temps ?
+      1. Qu'est-ce qui limite concrètement le nombre de processus pouvant être lancés en même temps ?
       1. Qu'est-ce qu'un système d'exploitation multitâche ?
       1. Que va devoir faire un système d'exploitation multitâche lorsque plusieurs processus fonctionnent "en même temps" sur un ordinateur ne disposant que d'un seul microprocesseur (un coeur) ?
       1. Que se passe-t-il au démarrage de l'ordinateur ?
-      1. Quels sont les états pendant lesquels la mémoire vive réserve de la place au processeur ?
+      1. Quels sont les états pendant lesquels la mémoire vive réserve de la place aux processus ?

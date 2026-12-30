@@ -1736,7 +1736,7 @@ A = {
     ??? success "📤 Solution"
         ```python
         def parcours_infixe(T):
-            if not T:
+            if T.estVide():
                 return None
             else:
                 parcours_infixe(T.get_gauche())
@@ -1753,15 +1753,16 @@ A = {
     ??? success "📤 Solution"
         ```python
         def parcours_infixe2(self):
-            if self.get_gauche():
+            if not self.estVide():
                 self.get_gauche().parcours_infixe2()
-            print(self.get_valeur(), end=' ')
-            if self.get_droit():
+                print(self.get_valeur(), end=' ')
                 self.get_droit().parcours_infixe2()
         
         def parcours_infixe3(self):
-            gauche = self.get_gauche().parcours_infixe3() if self.get_gauche() else [] 
-            droite = self.get_droit().parcours_infixe3() if self.get_droit() else []
+            if self.estVide():
+                return []
+            gauche = self.get_gauche().parcours_infixe3()
+            droite = self.get_droit().parcours_infixe3()
             return gauche + [self.get_valeur()] + droite
         ```
    
